@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kit Canva per Social Media 2025</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f4f4f4;
+      color: #333;
+    }
+    header {
+      background: linear-gradient(to right, #6a11cb, #2575fc);
+      color: white;
+      padding: 80px 20px;
+      text-align: center;
+    }
+    header h1 {
+      font-size: 3em;
+      margin-bottom: 10px;
+    }
+    header p {
+      font-size: 1.2em;
+    }
+    .cta-btn {
+      background: white;
+      color: #2575fc;
+      padding: 15px 30px;
+      font-size: 1.1em;
+      border: none;
+      margin-top: 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .cta-btn:hover {
+      background: #f0f0f0;
+    }
+    section {
+      padding: 60px 20px;
+      max-width: 900px;
+      margin: auto;
+    }
+    h2 {
+      color: #2575fc;
+    }
+    ul {
+      padding-left: 20px;
+    }
+    .price {
+      background: white;
+      text-align: center;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    .price h3 {
+      font-size: 2em;
+      margin-bottom: 10px;
+    }
+    footer {
+      background: #222;
+      color: #aaa;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9em;
+    }
+    a {
+      color: #fff;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Kit Canva per Social Media 2025</h1>
+    <p>Template professionali per far crescere il tuo brand online</p>
+    <a href="#acquista" class="cta-btn">Acquista Ora</a>
+  </header>
+
+  <section>
+    <h2>📦 Cosa include il pacchetto</h2>
+    <ul>
+      <li>✔️ 50+ template Canva per Instagram e Facebook</li>
+      <li>✔️ Copertine per reel, caroselli, stories e post</li>
+      <li>✔️ Totalmente personalizzabili</li>
+      <li>✔️ Facili da usare con link diretto a Canva</li>
+      <li>✔️ Design moderni e accattivanti</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>🚀 Perché acquistarlo?</h2>
+    <ul>
+      <li>🔹 Risparmi ore nella creazione dei contenuti</li>
+      <li>🔹 Migliori la tua presenza online in modo professionale</li>
+      <li>🔹 Ideale per freelance, coach, marketer, creator</li>
+    </ul>
+  </section>
+
+  <section class="price" id="acquista">
+    <h2>💰 Prezzo lancio speciale</h2>
+    <h3>Solo 14,90€</h3>
+    <p>Pagamento sicuro con PayPal o carta di credito. Dopo l'acquisto riceverai subito il link per il download.</p>
+
+    <!-- PayPal Buttons -->
+    <div id="paypal-button-container"></div>
+  </section>
+
+  <footer>
+    <p>© 2025 DigitalKitPro | <a href="#">Termini & Privacy</a></p>
+  </footer>
+
+  <!-- PayPal SDK -->
+  <script src="https://www.paypal.com/sdk/js?client-id=sb&currency=EUR"></script>
+
+  <script>
+    paypal.Buttons({
+      createOrder: function(data, actions) {
+        return actions.order.create({
+          purchase_units: [{
+            amount: {
+              value: '14.90'
+            }
+          }]
+        });
+      },
+      onApprove: function(data, actions) {
+        return actions.order.capture().then(function(details) {
+          alert('Grazie per il tuo acquisto, ' + details.payer.name.given_name + '!');
+          window.location.href = "https://example.com/tuo-download"; // Cambia con il tuo link
+        });
+      }
+    }).render('#paypal-button-container');
+  </script>
+
+</body>
+</html>
